@@ -19,9 +19,9 @@ function actionCounts(){const values=riskData.map(r=>actionStatus(r.code));retur
 function setActionStatus(code,status){actionStatuses[code]=status;persistActionStatuses();render();showToast('Đã cập nhật trạng thái '+code)}
 function icon(name){return `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]||icons.grid}</svg>`}
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
-let state={page:'overview',stage:'all',search:'',scale:'s',solutionFilter:'all',solutionStatusFilter:'all',simRisk:'K2',sim:{...currentScore(riskData.find(r=>r.code==='K2'))}};
+let state={page:'simulator',stage:'all',search:'',scale:'s',solutionFilter:'all',solutionStatusFilter:'all',simRisk:'K2',sim:{...currentScore(riskData.find(r=>r.code==='K2'))}};
 const screen=document.getElementById('screen');
-const titles={overview:'Tổng quan',errors:'13 kiểu lỗi',simulator:'Mô phỏng RPN',solutions:'Giải pháp',scale:'Thang S–O–D'};
+const titles={overview:'Tổng quan',errors:'13 lỗi vận hành',simulator:'Ca vận hành',solutions:'Kiểm soát',scale:'Thang S–O–D'};
 function syncNavigation(){document.getElementById('crumb-title').textContent=titles[state.page];document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===state.page))}
 function refreshSimulatorSelection(){let selected=findRisk(state.simRisk);if(!currentScore(selected)){selected=scoredRisks()[0]||findRisk('K2');state.simRisk=selected.code}state.sim={...currentScore(selected)}}
 function nav(page){if(page==='simulator')refreshSimulatorSelection();state.page=page;syncNavigation();render()}
@@ -29,6 +29,8 @@ function showToast(message){let el=document.getElementById('app-toast');if(!el){
 function saveRiskScore(code,values){scoreOverrides[code]=values;persistScoreOverrides();if(state.simRisk===code)refreshSimulatorSelection();render();openRisk(code);showToast('Đã lưu đánh giá '+code)}
 function resetRiskScore(code){delete scoreOverrides[code];persistScoreOverrides();if(state.simRisk===code)refreshSimulatorSelection();render();openRisk(code);showToast('Đã khôi phục điểm ban đầu')}
 document.addEventListener('click',e=>{
+ const liveChoice=e.target.closest('[data-live-choice]');if(liveChoice){chooseLive(liveChoice.dataset.liveStep,liveChoice.dataset.liveChoice);return}
+ const liveAction=e.target.closest('[data-live-action]');if(liveAction){const a=liveAction.dataset.liveAction;if(a==='start')startLive();if(a==='continue')continueLive();if(a==='restart')restartLive();if(a==='safe-run')runSafeLive();return}
  const n=e.target.closest('[data-nav]');if(n){nav(n.dataset.nav);return}
  const stage=e.target.closest('[data-stage]');if(stage){state.stage=stage.dataset.stage;state.search='';state.page='errors';syncNavigation();render();return}
  const risk=e.target.closest('[data-risk]');if(risk){openRisk(risk.dataset.risk);return}
