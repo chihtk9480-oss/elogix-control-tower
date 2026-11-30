@@ -153,6 +153,7 @@ function handleWarehouseAction(op,el){
  }
 }
 function renderShiftReport(){
+ if(workflowSteps.some(s=>!shiftState.outcomes[s.id]))return '<div class="workspace-heading"><div><div class="eyebrow">SHIFT PERFORMANCE REPORT</div><h1>Báo cáo ca</h1><p>Hoàn tất các tác vụ vận hành để xem kết quả kiểm soát.</p></div></div><section class="workspace-card empty-report"><div class="empty-report-mark">'+appIcon('clipboard')+'</div><h2>Ca vận hành chưa hoàn tất</h2><p>Báo cáo sẽ tổng hợp các lỗi đã phát sinh, lỗi được phát hiện và điểm kiểm soát đã hoạt động.</p><button class="primary-action" data-page="operations">Tiếp tục vận hành <span>→</span></button></section>';
  const rows=workflowSteps.map(s=>({step:s,out:shiftState.outcomes[s.id]}));
  const escaped=rows.filter(x=>x.out?.status==='escaped'),detected=rows.filter(x=>x.out?.status==='controlled'&&x.out?.detected),controlled=rows.filter(x=>x.out?.status==='controlled'&&!x.out?.detected);
  return `${appHeader('SHIFT PERFORMANCE REPORT','Báo cáo ca vận hành','Kết quả xử lý theo từng điểm kiểm soát trong kho.')}
