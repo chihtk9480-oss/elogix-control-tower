@@ -5,7 +5,7 @@ const appTitles={control:'Điều hành ca',operations:'Vận hành kho',report:
 function appIcon(name){return `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]||icons.grid}</svg>`}
 function appHeader(kicker,title,subtitle){return `<div class="workspace-heading"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1><p>${subtitle}</p></div><span class="shift-badge"><i></i> CA 048 · PEAK SALE</span></div>`}
 function appToast(text){let el=document.getElementById('app-toast');if(!el){el=document.createElement('div');el.id='app-toast';el.className='app-toast';document.body.appendChild(el)}el.textContent=text;el.classList.add('show');clearTimeout(appToast.timer);appToast.timer=setTimeout(()=>el.classList.remove('show'),2000)}
-function setPage(page){appState.page=page;renderApp()}
+function setPage(page){if(page==='operations'&&!shiftState.started){startShift();return}appState.page=page;renderApp()}
 function startShift(){shiftState={started:true,step:0,outcomes:{},scanWarnings:{},security:{operator:'',approver:''},lotOverride:false};appState.page='operations';renderApp()}
 function resetShift(){startShift()}
 function completeStep(status,details,extra={}){const s=workflowSteps[shiftState.step];shiftState.outcomes[s.id]={code:s.code,status,details,scores:s.scores,rpn:s.rpn,...extra};if(shiftState.step<workflowSteps.length-1){shiftState.step+=1;appToast('Đã ghi nhận '+s.code+' · chuyển công đoạn tiếp theo')}else{appState.page='report';appToast('Đã hoàn tất ca vận hành')}renderApp()}
@@ -20,7 +20,7 @@ document.addEventListener('click',e=>{
  const dismiss=e.target.closest('[data-dismiss]');if(dismiss){const el=document.getElementById(dismiss.dataset.dismiss);if(el)el.remove();return}
 });
 document.addEventListener('change',e=>{
- if(e.target.matches('[data-security-role]')){shiftState.security[e.target.dataset.securityRole]=e.target.value}
+ if(e.target.matches('[data-security-role]')){shiftState.security[e.target.dataset.securityRole]=e.target.value;renderApp()}
 });
 function renderAppError(message){appToast(message)}
 renderApp();
