@@ -52,6 +52,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  if(e.target.id==='sim-risk-select'){state.simRisk=e.target.value;state.sim={...currentScore(findRisk(state.simRisk))};renderSimulator()}
+ if(e.target.id==='action-filter'){state.solutionStatusFilter=e.target.value;renderSolutionFilters()}
  if(e.target.matches('[data-action-status]')){setActionStatus(e.target.dataset.actionStatus,e.target.value)}
 });
 function findRisk(code){return riskData.find(r=>r.code===code)}
