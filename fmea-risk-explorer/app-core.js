@@ -10,9 +10,16 @@ function topRisks(){return [...scoredRisks()].sort((a,b)=>currentRpn(b)-currentR
 function priorityCodes(){const scored=scoredRisks();return new Set([...topRisks().map(r=>r.code),...scored.filter(r=>currentScore(r).s>=9).map(r=>r.code)])}
 function isPriority(r){return priorityCodes().has(r.code)}
 function isUserScored(r){return Boolean(scoreOverrides[r.code])}
-function icon(name){return `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]||icons.grid}</svg>`}
+const ACTION_STORAGE_KEY='fmea-risk-explorer-action-status-v1';
+function readActionStatuses(){try{return JSON.parse(localStorage.getItem(ACTION_STORAGE_KEY)||'{}')}catch{return {}}}
+let actionStatuses=readActionStatuses();
+function persistActionStatuses(){try{localStorage.setItem(ACTION_STORAGE_KEY,JSON.stringify(actionStatuses))}catch{}}
+function actionStatus(code){return actionStatuses[code]||'todo'}
+function actionCounts(){const values=riskData.map(r=>actionStatus(r.code));return {todo:values.filter(v=>v==='todo').length,doing:values.filter(v=>v==='doing').length,done:values.filter(v=>v==='done').length}}
+function setActionStatus(code,status){actionStatuses[code]=status;persistActionStatuses();render();showToast('Đã cập nhật trạng thái '+code)}
+function icon(name){return `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]||icons.grid}</svg>`}
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
-let state={page:'overview',stage:'all',search:'',scale:'s',solutionFilter:'all',simRisk:'K2',sim:{...currentScore(riskData.find(r=>r.code==='K2'))}};
+let state={page:'overview',stage:'all',search:'',scale:'s',solutionFilter:'all',solutionStatusFilter:'all',simRisk:'K2',sim:{...currentScore(riskData.find(r=>r.code==='K2'))}};
 const screen=document.getElementById('screen');
 const titles={overview:'Tổng quan',errors:'13 kiểu lỗi',simulator:'Mô phỏng RPN',solutions:'Giải pháp',scale:'Thang S–O–D'};
 function syncNavigation(){document.getElementById('crumb-title').textContent=titles[state.page];document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===state.page))}
@@ -27,6 +34,7 @@ document.addEventListener('click',e=>{
  const risk=e.target.closest('[data-risk]');if(risk){openRisk(risk.dataset.risk);return}
  const tab=e.target.closest('[data-scale]');if(tab){state.scale=tab.dataset.scale;renderScale();return}
  const solutionTab=e.target.closest('[data-solution-filter]');if(solutionTab){state.solutionFilter=solutionTab.dataset.solutionFilter;renderSolutionFilters();return}
+ const statusTab=e.target.closest('[data-status-filter]');if(statusTab){state.solutionStatusFilter=statusTab.dataset.statusFilter;renderSolutionFilters();return}
  const act=e.target.closest('[data-action]');if(act){if(act.dataset.action==='close')closeModal();if(act.dataset.action==='about')openAbout();if(act.dataset.action==='reset-sim')resetSim();return}
  const reset=e.target.closest('[data-reset-score]');if(reset){resetRiskScore(reset.dataset.resetScore);return}
 });
@@ -44,6 +52,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  if(e.target.id==='sim-risk-select'){state.simRisk=e.target.value;state.sim={...currentScore(findRisk(state.simRisk))};renderSimulator()}
+ if(e.target.matches('[data-action-status]')){setActionStatus(e.target.dataset.actionStatus,e.target.value)}
 });
 function findRisk(code){return riskData.find(r=>r.code===code)}
 function pageHead(eyebrow,title,subtitle,tag=''){return `<div class="page-head"><div><div class="eyebrow">${eyebrow}</div><h1 class="page-title">${title}</h1>${subtitle?`<p class="page-subtitle">${subtitle}</p>`:''}</div>${tag?`<span class="model-tag">${tag}</span>`:''}</div>`}
