@@ -20,7 +20,7 @@ document.addEventListener('click',e=>{
  const dismiss=e.target.closest('[data-dismiss]');if(dismiss){const el=document.getElementById(dismiss.dataset.dismiss);if(el)el.remove();return}
 });
 document.addEventListener('change',e=>{
- if(e.target.matches('[data-security-role]')){shiftState.security[e.target.dataset.securityRole]=e.target.value;renderApp()}
+ if(e.target.matches('[data-security-role]')){shiftState.security[e.target.dataset.securityRole]=e.target.value}
 });
 function renderAppError(message){appToast(message)}
 renderApp();
