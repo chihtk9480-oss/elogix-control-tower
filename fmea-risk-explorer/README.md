@@ -1,45 +1,32 @@
 # FMEA Risk Explorer — Nhóm 4
 
-Ứng dụng web tương tác, mobile-first, minh họa đề tài **Ứng dụng phương pháp FMEA trong nhận diện và phòng ngừa rủi ro vận hành kho hàng thương mại điện tử**.
+Ứng dụng mô phỏng ca vận hành tại trung tâm hoàn tất đơn hàng thương mại điện tử. Người dùng trực tiếp lựa chọn cách xử lý tại các điểm kiểm soát trong kho; kết quả ca cho thấy lỗi phát sinh, lỗi được ngăn chặn, tác động và điểm FMEA tương ứng.
 
 ## Chạy local
 
-Mở terminal trong thư mục `fmea-risk-explorer` rồi chạy:
+Trong thư mục `fmea-risk-explorer`, chạy:
 
 ```bash
 python -m http.server 4173
 ```
 
-Truy cập `http://localhost:4173`. App là static site, không cần backend, database, API key hay biến môi trường.
+Mở `http://localhost:4173`. Ứng dụng là static site, không cần backend hay API key.
 
-## Cấu trúc chính
+## Trải nghiệm chính
 
-- `index.html`: khung giao diện và điểm nạp các module.
-- `data.js`: dữ liệu 13 lỗi, thang S–O–D, quy trình và các nhóm giải pháp.
-- `app-core.js`, `app-overview.js`, `app-errors.js`, `app-simulator.js`, `app-solutions.js`, `app-scale.js`: các màn hình và tương tác.
-- `styles*.css`: giao diện nền, các thành phần, responsive và theme.
-- `DATA-NOTES.md`: ghi chú nguồn dữ liệu và giới hạn.
-- `vercel.json`: cấu hình static hosting.
+- **Ca vận hành:** tình huống Peak Sale gồm sáu điểm quyết định: sai lệch tồn kho (I1), FEFO (I4), kiểm soát hàng giá trị cao (I3), nhặt sai SKU (P1), dán nhầm nhãn (K2), và nguy cơ vi phạm SLA (P4).
+- **Kết quả ca:** phân biệt lỗi đã phát sinh và lỗi đã được chặn; hiển thị tác động, biện pháp kiểm soát và S–O–D/RPN nền cho từng Failure Mode.
+- **13 lỗi vận hành:** thư viện để tra cứu và đánh giá thêm lỗi theo Picking, Packing, Inventory Control & Put-away.
+- **Kiểm soát xử lý:** theo dõi trạng thái triển khai giải pháp theo từng lỗi.
+- Giao diện responsive, có điều hướng riêng cho desktop và điện thoại.
 
-## Tính năng
+## Nguồn dữ liệu
 
-- Tổng quan: tổng RPN, Top 5, tỷ trọng đóng góp RPN, 6 lỗi trọng yếu và quy trình kho.
-- 13 kiểu lỗi: lọc theo Picking, Packing, Inventory; tìm kiếm và xem chi tiết.
-- Mô phỏng RPN: thay đổi S, O, D trên 6 lỗi có điểm cơ sở và xem RPN thay đổi trực tiếp.
-- Giải pháp: lọc nhóm công nghệ, quy trình, con người; xem liên kết lỗi – hướng kiểm soát – KPI.
-- Thang S–O–D: xem tiêu chí chấm 1–10 và mẫu số Occurrence theo từng nhóm lỗi.
-- Responsive: thanh điều hướng bên trái trên desktop, điều hướng đáy trên điện thoại.
-
-## Quy tắc dữ liệu và giới hạn
-
-- Số liệu tổng RPN 3.068, Top 5, tỷ trọng 46,28% và điểm của I3 được hiển thị theo slide.
-- Điểm S–O–D công bố trong slide cho 6 lỗi: I1 (8–6–7), P1 (8–6–6), K2 (9–4–8), I4 (8–4–8), P4 (7–6–6), I3 (9–3–9).
-- Bảy lỗi còn lại vẫn xuất hiện trong thư viện nhưng không được tự gán điểm vì slide không công bố bộ điểm S–O–D cho chúng.
-- Workbook có nhiều ô `84` là placeholder, không phải điểm đánh giá; app không dùng các ô đó để tính RPN.
-- Mô phỏng chỉ là kịch bản thử nghiệm, không ghi đè điểm cơ sở và không phải kết quả cải tiến đã xác minh.
-- RPN là chỉ số ưu tiên rủi ro tương đối, không phải giá trị thiệt hại bằng tiền.
-- Mô hình kho là mô hình tham chiếu, không đại diện cho dữ liệu nội bộ đã xác minh của doanh nghiệp cụ thể.
+- Tên và mô tả 13 Failure Modes, kết quả RPN và nhóm giải pháp được lấy từ slide của Nhóm 4.
+- Sáu lỗi có điểm cơ sở được sử dụng trong ca mô phỏng: I1 (8–6–7, RPN 336), I4 (8–4–8, RPN 256), I3 (9–3–9, RPN 243), P1 (8–6–6, RPN 288), K2 (9–4–8, RPN 288), P4 (7–6–6, RPN 252).
+- Thông tin đơn hàng, mã SKU, số lượng tồn, lô/hạn sử dụng và giờ cut-off trong ca là dữ liệu tình huống được dựng để minh họa quy trình, không phải số liệu vận hành của một doanh nghiệp cụ thể.
+- Các điểm S–O–D trong kết quả ca là điểm nền theo slide; lựa chọn của người dùng thay đổi trạng thái lỗi phát sinh/đã chặn, không tự ý thay đổi điểm đánh giá.
 
 ## Triển khai Vercel
 
-Import repository `chihtk9480-oss/elogix-control-tower`, chọn branch `fmea-risk-explorer`, đặt Root Directory là `fmea-risk-explorer`, Framework Preset là `Other`; Build Command để trống và Output Directory là `.`.
+Repository `chihtk9480-oss/elogix-control-tower`, branch `fmea-risk-explorer`, Root Directory `fmea-risk-explorer`, Framework Preset `Other`, Build Command để trống, Output Directory `.`.
