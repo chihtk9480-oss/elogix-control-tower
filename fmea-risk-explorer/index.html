@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#421520" />
-  <meta name="description" content="FMEA Risk Explorer — mô phỏng nhận diện và phòng ngừa rủi ro vận hành kho hàng thương mại điện tử." />
-  <title>FMEA Risk Explorer · Warehouse Risk Control</title>
+  <meta name="description" content="FMEA Warehouse Control Room — mô phỏng ca vận hành kho thương mại điện tử." />
+  <title>Warehouse Control Room · FMEA Risk Explorer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,55 +14,30 @@
   <link rel="stylesheet" href="styles-responsive.css" />
   <link rel="stylesheet" href="styles-theme.css" />
   <link rel="stylesheet" href="styles-live.css" />
+  <link rel="stylesheet" href="styles-control-room.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" aria-label="Điều hướng chính">
-      <a class="brand" href="#simulation" data-nav="simulator">
-        <span class="brand-mark"><span></span><span></span><span></span></span>
-        <span class="brand-copy"><strong>FMEA<span> / </span>RISK</strong><small>WAREHOUSE CONTROL</small></span>
-      </a>
-      <div class="sidebar-label">WORKSPACE</div>
-      <nav class="side-nav">
-        <button class="nav-item active" data-nav="simulator"><span class="nav-icon" data-icon="package"></span><span>Ca vận hành</span><span class="nav-arrow">↗</span></button>
-        <button class="nav-item" data-nav="errors"><span class="nav-icon" data-icon="layers"></span><span>13 lỗi vận hành</span><span class="nav-count">13</span></button>
-        <button class="nav-item" data-nav="solutions"><span class="nav-icon" data-icon="check"></span><span>Kiểm soát xử lý</span></button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="model-card">
-          <div class="model-icon"><span data-icon="warehouse"></span></div>
-          <div><strong>Multi-SKU FC</strong><small>Mô hình tham chiếu</small></div>
-          <span class="status-dot"></span>
-        </div>
-        <div class="sidebar-foot">NHÓM 4 · QUẢN TRỊ RỦI RO</div>
-      </div>
-    </aside>
-    <main class="main-area">
-      <header class="topbar">
-        <div class="mobile-brand"><span class="brand-mark"><span></span><span></span><span></span></span><strong>FMEA / RISK</strong></div>
-        <div class="breadcrumbs"><span>WORKSPACE</span><b>/</b><strong id="crumb-title">Tổng quan</strong></div>
-        <div class="topbar-right"><span class="live-indicator"></span><span>LIVE · TRAINING MODE</span><button class="top-icon" aria-label="Thông tin" data-action="about">i</button></div>
-      </header>
-      <section id="screen" class="screen" aria-live="polite"></section>
-      <footer class="footer-note"><span>WAREHOUSE SIMULATION</span><span>NHÓM 4 · RISK MANAGEMENT</span><span>CA 048</span></footer>
-    </main>
-  </div>
-  <nav class="mobile-dock" aria-label="Điều hướng di động">
-    <button class="dock-item active" data-nav="simulator"><span class="dock-focus"><span data-icon="package"></span></span><small>Ca vận hành</small></button>
-    <button class="dock-item" data-nav="errors"><span data-icon="layers"></span><small>13 lỗi</small></button>
-    <button class="dock-item" data-nav="solutions"><span data-icon="check"></span><small>Kiểm soát</small></button>
-  </nav>
-  <div class="modal-backdrop" id="modal-backdrop" hidden>
-    <section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-handle"></div><div id="modal-content"></div>
-    </section>
-  </div>
-  <script src="data.js"></script>
-  <script src="app-core.js"></script>
-  <script src="app-overview.js"></script>
-  <script src="app-errors.js"></script>
-  <script src="app-simulator.js"></script>
-  <script src="app-solutions.js"></script>
-  <script src="app-scale.js"></script>
+ <div class="app-frame">
+  <header class="product-topbar">
+   <a class="product-brand" href="#" data-page="control">
+    <span class="brand-symbol"><i></i><i></i><i></i></span>
+    <span><b>WAREHOUSE<span> / </span>CONTROL</b><small>FMEA OPERATIONS SIMULATOR</small></span>
+   </a>
+   <nav class="product-nav" aria-label="Điều hướng">
+    <button class="product-nav-item active" data-page="control">Điều hành ca</button>
+    <button class="product-nav-item" data-page="operations">Vận hành kho</button>
+    <button class="product-nav-item" data-page="report">Báo cáo ca</button>
+   </nav>
+   <div class="product-status"><span></span> TRAINING ENVIRONMENT</div>
+  </header>
+  <main class="product-main">
+   <div class="crumb-row"><span>FULFILLMENT CENTER</span><b>/</b><strong id="crumb-title">Điều hành ca</strong><span class="crumb-spacer"></span><span class="user-chip">G4</span></div>
+   <section id="screen" class="product-screen" aria-live="polite"></section>
+  </main>
+  <footer class="product-footer"><span>WAREHOUSE CONTROL ROOM</span><span>NHÓM 4 · QUẢN TRỊ RỦI RO</span><span>SIMULATION · CA 048</span></footer>
+ </div>
+ <script src="data.js"></script>
+ <script src="app-workflow.js"></script>
+ <script src="app-core.js"></script>
 </body>
 </html>
